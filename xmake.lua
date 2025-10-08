@@ -32,7 +32,7 @@ target("main")
     set_kind("binary")
 
     -- 添加源文件
-    add_files("./lesson2/barycentric.cpp")
+    add_files("./lesson2/render_african_head.cpp")
 
     add_includedirs("./ext/")
     -- 链接 skia 库
