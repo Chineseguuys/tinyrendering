@@ -1,5 +1,6 @@
 -- 配置 spdlog 依赖（优先使用系统安装版本）
 --add_requires("spdlog", {system = true})
+--add_requires("fmt", {system=true, alias = "fmt"})
 
 add_rules("mode.debug", "mode.release")
 
@@ -32,12 +33,11 @@ target("main")
     set_kind("binary")
 
     -- 添加源文件
-    add_files("./lesson2/render_african_head.cpp")
+    add_files("./lesson3/render_african_head_uvs.cpp")
 
     add_includedirs("./ext/")
-    -- 链接 skia 库
     add_deps("tagimage", "model")
-    add_links("tagimage", "model")
+    add_links("tagimage", "model");
 
     -- 生成 compile_commands.json（需要先安装插件）
     add_rules("plugin.compile_commands.autoupdate")
