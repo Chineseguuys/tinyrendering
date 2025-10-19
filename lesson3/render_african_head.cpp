@@ -90,7 +90,7 @@ void lambert_lighting(vec3f light_dir, Model& model, TGAImage& image,
             vec3f v         = model.vert(i, j);
             pts[j]          = {static_cast<int>((v.x + 1.f) * width / 2.f),
                                static_cast<int>((v.y + 1.f) * height / 2.f),
-                               static_cast<int>(v.z * 1000)};
+                               static_cast<int>(v.z * 1000)}; // 是否有必要乘上 1000
             world_coords[j] = v;
         }
         vec3f n = cross(world_coords[2] - world_coords[0],

@@ -139,11 +139,12 @@ void triangle_textured(std::array<vec3i, 3> pts, std::array<vec2f, 3> uvs,
 
             P.z = 0;
             for (int i = 0; i < 3; i++) {
-                P.z += pts[i][2] * static_cast<int>(bc_screen[i]);
+                P.z += static_cast<int>(pts[i][2] * bc_screen[i]);
             }
             if (zBuffer[int(P.x + P.y * width)] < P.z) {
                 zBuffer[int(P.x + P.y * width)] = P.z;
                 vec2f uv{0, 0};
+                // UV 的坐标值也需要按照重心坐标来进行计算
                 for (int i = 0; i < 3; i++) {
                     uv.x += uvs[i].x * bc_screen[i];
                     uv.y += uvs[i].y * bc_screen[i];
@@ -173,7 +174,7 @@ void lambert_textured_lighting(vec3f light_dir, Model& model, TGAImage& image,
             vec3f vert       = model.vert(i, j);
             screen_coords[j] = {static_cast<int>((vert.x + 1.f) * width / 2.f),
                                 static_cast<int>((vert.y + 1.f) * height / 2.f),
-                                static_cast<int>(vert.z * 1000)};
+                                static_cast<int>(vert.z * 1000)}; // is right?
             world_coords[j]  = vert;
             uv_coords[j]     = model.uv(i, j);
         }

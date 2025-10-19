@@ -33,7 +33,7 @@ target("main")
     set_kind("binary")
 
     -- 添加源文件
-    add_files("./lesson3/render_african_head_uvs.cpp")
+    add_files("./lesson4/perspective_projection.cpp")
 
     add_includedirs("./ext/")
     add_deps("tagimage", "model")
